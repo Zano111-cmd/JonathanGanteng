@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROG Gaming Store - Republic of Gamers</title>
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 100, 0.1) 0%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.05) 0%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #000000 0%, #1a0033 100%) !important;
+            border-bottom: 2px solid #ff0050;
+            box-shadow: 0 4px 20px rgba(255, 0, 80, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .navbar-brand span {
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0050, #00ffff);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ff0050 !important;
+            transform: translateY(-2px);
+        }
+
+        .dropdown-menu {
+            background: #0a0a0a;
+            border: 1px solid #ff0050;
+            box-shadow: 0 8px 30px rgba(255, 0, 80, 0.4);
+        }
+
+        .dropdown-item {
+            color: #ffffff !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(90deg, #ff0050, #ff0080);
+            color: #ffffff !important;
+        }
+
+        .jumbotron {
+            background: radial-gradient(circle at center, #1a0033 0%, #000000 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.3);
+        }
+
+        .jumbotron::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 80, 0.03) 2px,
+                rgba(255, 0, 80, 0.03) 4px
+            );
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .jumbotron img {
+            width: 220px;
+            height: 220px;
+            border: 4px solid #ff0050;
+            box-shadow: 0 0 40px rgba(255, 0, 80, 0.6), 0 0 80px rgba(0, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 40px rgba(255, 0, 80, 0.6), 0 0 80px rgba(0, 255, 255, 0.3);
+            }
+            to {
+                box-shadow: 0 0 60px rgba(255, 0, 80, 0.9), 0 0 120px rgba(0, 255, 255, 0.5);
+            }
+        }
+
+        .jumbotron h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff, #ff0050);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(255, 0, 80, 0.5);
+        }
+
+        .marquee-box {
+            background: linear-gradient(90deg, #ff0050 0%, #1a0033 50%, #00ffff 100%);
+            padding: 15px 0;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 20px rgba(255, 0, 80, 0.5);
+        }
+
+        .about {
+            background: rgba(10, 10, 10, 0.8);
+            border-top: 2px solid #ff0050;
+            border-bottom: 2px solid #00ffff;
+        }
+
+        .about h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 3rem;
+        }
+
+        .about p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #cccccc;
+        }
+
+        #produk {
+            background: rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        #produk h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-item {
+            transition: all 0.5s ease;
+        }
+
+        .product-item.hide {
+            opacity: 0;
+            transform: scale(0.8);
+            display: none;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            border: 2px solid #ff0050;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 32px rgba(255, 0, 80, 0.3);
+            position: relative;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,rgba(255, 0, 80, 0.1));
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+
+        .product-card:hover::before {
+            animation: shine 1.5s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #00ffff;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.5), 0 0 100px rgba(0, 255, 255, 0.3);
+        }
+
+        .product-card img {
+            height: 280px;
+            object-fit: cover;
+            width: 100%;
+            transition: all 0.4s ease;
+            filter: brightness(0.9);
+        }
+
+        .product-card:hover img {
+            filter: brightness(1.1);
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+            background: linear-gradient(45deg, #ff0050, #ff0080);
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.6);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: #cccccc;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .card-body h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            font-size: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(45deg, #ff0050, #ff0080);
+            border: 2px solid #ff0050;
+            color: #ffffff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 0, 80, 0.4);
+        }
+
+        .btn-add-cart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-add-cart:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-add-cart:hover {
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+            border-color: #00ffff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.6);
+        }
+
+        .contact-section {
+            background: rgba(10, 10, 10, 0.8);
+            border-top: 2px solid #00ffff;
+            border-bottom: 2px solid #ff0050;
+        }
+
+        .contact-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            border: 2px solid #ff0050;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 32px rgba(255, 0, 80, 0.3);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.5), 0 0 100px rgba(0, 255, 255, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            margin-bottom: 1rem;
+        }
+
+        .contact-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            color: #cccccc;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-link {
+            color: #00ffff;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: #ff0050;
+            text-decoration: none;
+        }
+
+        .profile-section {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .profile-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            border: 2px solid #ff0050;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(255, 0, 80, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ffff;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.5), 0 0 100px rgba(0, 255, 255, 0.3);
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border: 4px solid #ff0050;
+            box-shadow: 0 0 40px rgba(255, 0, 80, 0.6), 0 0 80px rgba(0, 255, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 2rem;
+        }
+
+        .profile-name {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-title {
+            color: #ff0050;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        .profile-bio {
+            color: #cccccc;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #ff0050;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #ffffff;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(45deg, #ff0050, #ff0080);
+            border-color: #00ffff;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 255, 255, 0.6);
+        }
+
+        .stat-box {
+            background: rgba(255, 0, 80, 0.1);
+            border: 1px solid #ff0050;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ffff, #00ff88);
+        }
+
+        .stat-label {
+            color: #cccccc;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #000000 0%, #1a0033 100%);
+            border-top: 2px solid #ff0050;
+            padding: 2rem 0;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 -4px 20px rgba(255, 0, 80, 0.3);
+        }
+
+        footer p {
+            margin: 0;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://press.asus.com/assets/w_640,h_640/90767418-95b3-4934-b729-d5a6b1e97bd3/ROG-logo-white.png" alt="ROG Logo" width="60" class="rounded-circle mr-2">
+                <span>ROG GAMING STORE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="index.html">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index2.html">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index5.html">PRODUCTS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index4.html">CONTACT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="profile.html">PROFILE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="jumbotron text-center pt-5 pb-5" id="beranda">
+        <div class="container">
+            <img src="https://press.asus.com/assets/w_640,h_640/90767418-95b3-4934-b729-d5a6b1e97bd3/ROG-logo-white.png" alt="ROG Logo" class="rounded-circle img-fluid">
+            <h1 class="display-3 font-weight-bold mt-4">REPUBLIC OF GAMERS</h1>
+            <p class="lead text-white-50 mt-3" style="font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; letter-spacing: 2px;">FOR THOSE WHO DARE</p>
+        </div>
+    </div>  
+
+    <div class="marquee-box">
+        <marquee direction="left">
+            <span>⚡ ULTIMATE GAMING LAPTOPS | POWERED BY AMD RYZEN & INTEL | RTX 40 SERIES | 240HZ+ DISPLAYS ⚡</span>
+        </marquee>
+    </div>
+
+    <!-- <section class="profile-section py-5" id="profile"> -->
+        <div class="container">
+            
+            <div class="profile-card text-center">
+                <!-- <img src="data:image/jpeg;base64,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 -->
+                <!-- kLmPa1V983XGe6bjCfefMdTMQW7jRNn2BcbLJ7kRnc9yr+ZFRuwItdvYzDXbufDC4BvIdVC8+oJnwNej+zE28MiTOUnUcQzMw9CK8wv4UJIFu6pBgm6AJMBoCiY0YHed4r0nYmMVbILtACWmJPLobRPq9Lt+CyTbRL21gxfVVYSdVB4gkFFP3nXyrJezV4lblrjHTJzzWwc6+KEmPsVo8H7QWMTmt2Wl94BBBPAMJ3wxU1m9o3Dhsb0qDTOLqjmlyHK90MVrPqsVpxkux8TZS7UvziQOSj8zV1hduYhUVUjMbF24QbcBSltimUluv1gARVH7Q4bosa4+ocrWzztuoNs+WneDWw2eoyISASvWU8VaCJHgT5157UOGFKM42beZR4YNjevC1BZgXQvLEDIUecxS2gAzZdASdwqLhcL0RaWLHM2usBc7MFEk6DNFTMV0z3bhW2zjol6IFot9LLznGZZEZOdNNl1kOACCdx0KklgR5kR2Cq1lW3hpJ+F/P9AiuQV0htDu8QR2g7waZ9Ca7Zt2lAiw4ElhLILTrPOYdaINKSzsd7jKxAAzOxzC20A2SiMFac3WUGGHGipRTtuq+Rsi4KyxhctpbVxUT9GEZgyyTlCk+6PWj4XAsvRm7qFti2DZLDNBBDsI0MDmeNMu+zVxUGUAXgLgLA2wss5dWVchgSZy6Ruq8sYe4EUMDmgTA3mBJ3VMuqWN7oSTt8iwV9ohJ0ZPVvsOxo/wC9TASAJcEDdpqagDPmyG2rCJBYQRHbG+jYq26L+oMDUlSCI7gZ9K6EdTilXu5Y/QY3yaz90A3bt4EyVK6HSFyqD95W8uwUDH+0K9G3Q5S5GjNIA/Mmq7YuJKWTbYydTmLbyZJAnhvgczWqEeCqU+UQNp/rWjiZ8wCfWo007Ek5zO+fThFDmtkVSSMUnbseDRbZoIoqmiHwS9n4Nr91Lae8xgchzJ7ANfCp/tHjFZ1tWj+hsDIn2m+vc8T+FP2feFjC3Lyn9LcboEPwLlDXGHaQQKpBQkPHhfsk2zUy0KhWqn2FrLlNeDhhVFNYUdEprrrWBvk7MftCbasLiLf0u0OtoL6D6r7hcHYfxPfVLbNdXV33zyeWl2JiRpUJ6SuqJAAsKj3xXV1GgB9m4ZnIVBLGY0JyqNWcgbwB6xT8XYkwzLbReqqlszgb9VSTmJMmY1NdXVEFgRbtjcruftRbXy1Y+lOAIlhlQAfUGv3mlvWkrqVsKXBIwLKLtsX2JUHPcBJJYxITtMZV72NX9nbzKCRhkQZQihxbRchcPcDAhQ0gKBA07ePV1OIAuYtrgOa4rg3GYBZOQvEjMQJEBQOQFb7YKq1gK1tbmazb6raqf0SaHQ8UHCurqRlsfBD9l/Z6+mIa+yLahXyqo0zMCAAOAE0ntdhvccbgWt9y/rLX8L/w11dVUrceXZfPL9TInSXjgpdu2xdwlq6PfssbLczbMvabuBzL41oNjMGsoSQeqJg8Y4611dXn/V4ramacXRZ2Wg8qmNYV9GANdXV5nJxyi0B9CtqZCjxk/nRbZ311dS7nJcsgK5q39dtGJ0rq6iQqcQJueH50z2xxosYW424lSq/6mED8a6urbp4qWfGn8oSbqLPFFvsOJo9jEmd58Ca6ur3KSRzmyabhaJM0oFdXU4EOiiLXV1EZosj/AOEHZiG9bSfKoFdXUo0+1+kSLNWOFWurqz5UacRNW3SXLVdXVzn2daP2n//Z" alt="Profile" class="profile-img rounded-circle"> -->
+                <div style="width: 80%; background-color: lightblue;"></div>
+                <h3 class="profile-name">ZANO MIRZALE AYANO</h3>
+                <p class="profile-title">Gaming Enthusiast & Tech Specialist</p>
+                
+                <p class="profile-bio">
+                    Passionate gamer and technology expert dedicated to bringing the ultimate gaming experience to Indonesia. 
+                    With over 2 years of experience in gaming hardware, I curate only the finest ROG laptops for elite gamers 
+                    who demand nothing but the best performance. Join me on this journey to dominate the gaming world!
+                </p>
+
+                <div class="social-links">
+                    <a href="https://www.instagram.com/zanomirzaleayano" target="_blank" class="social-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/628117772097" target="_blank" class="social-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@zanomirzaleayano" target="_blank" class="social-icon">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-4">
+                        <div class="stat-box">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-label">Happy Gamers</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-box">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Laptops Sold</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-box">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- </section> -->
+
+    <footer class="text-white text-center">
+        <div class="container">
+            <p>© 2025 ROG GAMING STORE - FOR THOSE WHO DARE TO DOMINATE</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Category Filter Functionality
+        document.querySelectorAll('.kategori-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-category');
+                const products = document.querySelectorAll('.product-item');
+
+                products.forEach(product => {
+                    if (category === 'semua') {
+                        product.classList.remove('hide');
+                    } else {
+                        if (product.getAttribute('data-category') === category) {
+                            product.classList.remove('hide');
+                        } else {
+                            product.classList.add('hide');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Navbar Active State
+        const navItems = document.querySelectorAll('.nav-link');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.navbar-nav .nav-link').forEach(el => {
+                    el.classList.remove('active');
+                    el.closest('.nav-item').classList.remove('active');
+                });
+                
+                if (!item.classList.contains('dropdown-toggle')) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

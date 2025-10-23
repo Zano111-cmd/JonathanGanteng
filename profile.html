@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROG GAMING STORE - MY PROFILE</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Umum */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 100%);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 100, 0.1) 0%),
+                radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.05) 0%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(90deg, #000000 0%, #1a0033 100%) !important;
+            border-bottom: 2px solid #ff0050;
+            box-shadow: 0 4px 20px rgba(255, 0, 80, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .navbar-brand span {
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent; /* Penting untuk efek gradient pada teks */
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0050, #00ffff);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-item.active .nav-link::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ff0050 !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Dropdown Styling */
+        .dropdown-menu {
+            background: #0a0a0a;
+            border: 1px solid #ff0050;
+            box-shadow: 0 8px 30px rgba(255, 0, 80, 0.4);
+        }
+
+        .dropdown-item {
+            color: #ffffff !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(90deg, #ff0050, #ff0080);
+            color: #ffffff !important;
+        }
+
+        /* Jumbotron Styling */
+        .jumbotron {
+            background: radial-gradient(circle at center, #1a0033 0%, #000000 100%);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.3);
+            margin-top: 3rem; 
+            padding: 5rem 0;
+        }
+
+        .jumbotron::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(255, 0, 80, 0.03) 2px,
+                rgba(255, 0, 80, 0.03) 4px
+            );
+            animation: scan 8s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+        
+        /* PERBAIKAN LOGO ROG */
+        .jumbotron .rog-logo {
+            width: 220px;
+            height: auto; 
+            /* Menghilangkan border dan box-shadow bawaan */
+            border: none; 
+            box-shadow: none; 
+            
+            /* Menerapkan efek NEON GLOW menggunakan drop-shadow pada logo transparan */
+            filter: 
+                drop-shadow(0 0 10px #ff0050) /* Neon pink glow */
+                drop-shadow(0 0 25px #ff0050)
+                drop-shadow(0 0 30px #00ffff) /* Neon cyan glow */
+                drop-shadow(0 0 45px #00ffff);
+            
+            position: relative;
+            z-index: 2;
+        }
+        
+        .jumbotron h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff, #ff0050);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(255, 0, 80, 0.5);
+        }
+
+        /* Styling Halaman Profil Baru */
+        .profile-section {
+            padding: 5rem 0;
+            background: rgba(10, 10, 10, 0.8);
+            border-top: 2px solid #00ffff;
+            border-bottom: 2px solid #ff0050;
+        }
+
+        .profile-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent; 
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+        }
+        
+        .profile-card {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 100%);
+            border: 2px solid #ff0050;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(255, 0, 80, 0.3);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .profile-card:hover {
+            border-color: #00ffff;
+            box-shadow: 0 20px 60px rgba(255, 0, 80, 0.5), 0 0 100px rgba(0, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .profile-img-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ff0050;
+            box-shadow: 0 0 20px rgba(255, 0, 80, 0.6), 0 0 40px rgba(0, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .profile-card:hover .profile-img-container img {
+             border-color: #00ffff;
+        }
+
+        .profile-name {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 80, 0.5);
+        }
+
+        .profile-title {
+            color: #00ffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+        
+        .data-label {
+            color: #ff0050;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-top: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .data-value {
+            color: #ffffff;
+            font-size: 1.2rem;
+            border-bottom: 1px dashed #1a0033; /* Memberikan aksen tipis */
+            padding-bottom: 5px;
+        }
+
+        .skill-matrix {
+            margin-top: 3rem;
+            text-align: left;
+        }
+
+        .skill-matrix h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #ff0050;
+            padding-bottom: 10px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            color: #ffffff;
+            width: 30%;
+        }
+
+        .skill-bar-container {
+            width: 70%;
+            background-color: #1a0033;
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid #ff0050;
+        }
+
+        .skill-bar {
+            height: 15px;
+            background: linear-gradient(90deg, #00ffff, #ff0050);
+            border-radius: 5px;
+            transition: width 1s ease-out;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+        
+        /* Footer Styling */
+        footer {
+            background: linear-gradient(90deg, #000000 0%, #1a0033 100%);
+            border-top: 2px solid #ff0050;
+            padding: 2rem 0;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 -4px 20px rgba(255, 0, 80, 0.3);
+            margin-top: 3rem; 
+        }
+
+        footer p {
+            margin: 0;
+            background: linear-gradient(45deg, #ff0050, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container d-flex align-items-center">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="https://press.asus.com/assets/w_640,h_640/90767418-95b3-4934-b729-d5a6b1e97bd3/ROG-logo-white.png" alt="ROG Logo" width="60" class="rounded-circle mr-2" style="background: #000; border: 2px solid #000000;">
+                <span>ROG GAMING STORE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index2.html">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index5.html">PRODUCTS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index4.html">CONTACT</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">PROFILE</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="jumbotron text-center rounded-lg">
+            <img src="download.jpeg" alt="ROG Logo" class="img-fluid rog-logo">
+            <h1 class="display-3 mt-4 mb-3">PROFILE DATA ACCESS GRANTED</h1>
+            <p class="lead" style="color: #00ffff; font-weight: 700;">UNIT IDENTIFICATION: ACTIVE USER. INITIATING DATA RETRIEVAL.</p>
+        </div>
+    </div>
+    
+    <section id="profile" class="profile-section">
+        <div class="container">
+            <h2 class="text-center"><i class="fas fa-user-secret mr-3"></i>CYBER-IDENTITY MATRIX</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="profile-card">
+                        
+                        <div class="profile-img-container">
+                             <img src="download (1).jpeg" alt="Profile Avatar" class="img-fluid">
+                        </div>
+                        
+                        <div class="profile-details">
+                            <h3 class="profile-name">CYBER-NAME: Zano</h3>
+                            <p class="profile-title">OPERATOR LEVEL: Hacking, Devloper, Soft engginer</p>
+
+                            <div class="row text-left">
+                                <div class="col-md-6">
+                                    <span class="data-label"><i class="fas fa-fingerprint mr-2"></i>PERSONAL ID / NAMA LENGKAP</span>
+                                    <p class="data-value">ZanoEyano</p>
+                                    
+                                    <span class="data-label"><i class="fas fa-graduation-cap mr-2"></i>ACADEMIC CLASS / KELAS</span>
+                                    <p class="data-value">X RPL</p>
+                                    
+                                    <span class="data-label"><i class="fas fa-school mr-2"></i>INSTITUTE / SEKOLAH</span>
+                                    <p class="data-value">Sekolah Permata Harapan</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <span class="data-label"><i class="fas fa-gamepad mr-2"></i>PASSION PROTOCOL / HOBI UTAMA</span>
+                                    <p class="data-value">Billiard, Web design, Soft engginer</p>
+                                    
+                                    <span class="data-label"><i class="fas fa-database mr-2"></i>DATA ORIGIN / KOTA ASAL</span>
+                                    <p class="data-value"> Kepulauan Riau</p>
+                                    
+                                    <span class="data-label"><i class="fas fa-envelope mr-2"></i>CONTACT HASH / EMAIL</span>
+                                    <p class="data-value">zanoeayano@gmail.com</p>
+                                </div>
+                            </div>
+                            
+                            <hr style="background: #ff0050; margin: 3rem 0;">
+
+                            <div class="skill-matrix">
+                                <h4 class="text-center"><i class="fas fa-cogs mr-2"></i>OPERATIONAL SKILL MATRIX (KEMAMPUAN)</h4>
+                                
+                                <div class="skill-item">
+                                    <span class="skill-name">HTML/CSS/JS</span>
+                                    <div class="skill-bar-container">
+                                        <div class="skill-bar" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">DESIGN UI/UX</span>
+                                    <div class="skill-bar-container">
+                                        <div class="skill-bar" style="width: 70%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">PROBLEM SOLVING</span>
+                                    <div class="skill-bar-container">
+                                        <div class="skill-bar" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                <div class="skill-item">
+                                    <span class="skill-name">TEAM COLLABORATION</span>
+                                    <div class="skill-bar-container">
+                                        <div class="skill-bar" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2077 ROG GAMING STORE - CYBER-GEAR INITIATIVE</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
